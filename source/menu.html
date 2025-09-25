@@ -1,0 +1,190 @@
+<div class="background"></div>
+
+<div class="menu-container">
+    <header class="header">
+        <img src="assets/logo/logo.png" alt="PatoMania" class="logo">
+    </header>
+
+    <main class="main-content">
+        <a href="#" onclick="loadPage('game')" class="play-button">
+            <i class="fas fa-play"></i>
+        </a>
+    </main>
+
+    <nav class="bottom-menu">
+        <a href="#" class="bottom-menu-item">
+            <div class="icon-bg"><i class="fas fa-info-circle"></i></div>
+            <span>Como Jogar</span>
+        </a>
+        <a href="#" class="bottom-menu-item">
+            <div class="icon-bg"><i class="fas fa-trophy"></i></div>
+            <span>Placar</span>
+        </a>
+        <a href="#" class="bottom-menu-item">
+            <div class="icon-bg"><i class="fas fa-cog"></i></div>
+            <span>Opções</span>
+        </a>
+    </nav>
+    <footer class="footer">
+        <span class="footer-text"> 2025 PatoMania - Todos os direitos reservados</span>
+    </footer>
+</div>
+
+<!-- Modal Como Jogar -->
+<div id="how-to-play-modal" class="modal hidden" style="display: none;">
+    <div class="modal-content">
+        <button class="modal-close-btn">&times;</button>
+        <i class="fas fa-bullseye modal-icon"></i>
+        <h2>Como Jogar</h2>
+        
+        <div class="modal-scrollable-content">
+            <div class="instructions-container">
+            <div class="instruction-card">
+                <div class="instruction-icon">
+                    <i class="fas fa-mouse-pointer"></i>
+                </div>
+                <div class="instruction-text">
+                    <h4>Mire e Atire</h4>
+                    <p>Use o mouse para mirar e clique para atirar nos patos.</p>
+                </div>
+            </div>
+            
+            <div class="instruction-card">
+                <div class="instruction-icon">
+                    <i class="fas fa-keyboard"></i>
+                </div>
+                <div class="instruction-text">
+                    <h4>Recarregue</h4>
+                    <p>Pressione a tecla 'R' para recarregar sua munição.</p>
+                </div>
+            </div>
+            
+            <div class="instruction-card">
+                <div class="instruction-icon">
+                    <i class="fas fa-crosshairs"></i>
+                </div>
+                <div class="instruction-text">
+                    <h4>Patos Especiais</h4>
+                    <p>Patos dourados valem mais pontos! Fique de olho.</p>
+                </div>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-icon">
+                    <i class="fas fa-stopwatch"></i>
+                </div>
+                <div class="instruction-text">
+                    <h4>Cuidado com o Tempo</h4>
+                    <p>O tempo é limitado. Seja rápido e preciso!</p>
+                </div>
+            </div>
+        </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button id="understood-btn" class="btn-primary">Entendi!</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Opções -->
+<div id="options-modal" class="modal hidden" style="display: none;">
+    <div class="modal-content options-modal-content">
+        <button class="modal-close-btn">&times;</button>
+        <i class="fas fa-cogs modal-icon"></i>
+        <h2>Opções</h2>
+        
+        <div class="modal-scrollable-content">
+            <!-- Seção Game -->
+            <div class="options-section">
+                <h3><i class="fas fa-gamepad"></i> Game</h3>
+                
+                <!-- Modo de Jogo -->
+                <div class="subsection">
+                    <h4>Modo de Jogo</h4>
+                    <div class="game-modes">
+                        <div class="game-mode-card active" data-mode="endless">
+                            <div class="mode-image">
+                                <i class="fas fa-infinity"></i>
+                            </div>
+                            <span class="mode-name">Endless</span>
+                        </div>
+                        <div class="game-mode-card disabled" data-mode="time">
+                            <div class="mode-image">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <span class="mode-name">Time</span>
+                        </div>
+                        <div class="game-mode-card disabled" data-mode="wave">
+                            <div class="mode-image">
+                                <i class="fas fa-water"></i>
+                            </div>
+                            <span class="mode-name">Wave</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Escolher Cenário -->
+                <div class="subsection">
+                    <h4>Escolher Cenário</h4>
+                    <div class="scenario-selection">
+                        <div class="scenario-card active" data-scenario="fase-1">
+                            <img src="assets/stage/fase-1.png" alt="Cenário 1">
+                        </div>
+                        <div class="scenario-card" data-scenario="fase-2">
+                            <img src="assets/stage/fase-2.png" alt="Cenário 2">
+                        </div>
+                        <div class="scenario-card" data-scenario="fase-3">
+                            <img src="assets/stage/fase-3.png" alt="Cenário 3">
+                        </div>
+                        <div class="scenario-card" data-scenario="fase-4">
+                            <img src="assets/stage/fase-4.png" alt="Cenário 4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seção Som -->
+            <div class="options-section">
+                <h3><i class="fas fa-volume-up"></i> Som</h3>
+                
+                <div class="option-item">
+                    <label for="music-volume">Música</label>
+                    <div class="slider-container">
+                        <input type="range" id="music-volume" name="music-volume" min="0" max="100" value="80">
+                        <span class="slider-value">80%</span>
+                    </div>
+                </div>
+                
+                <div class="option-item">
+                    <label for="audio-volume">Áudio</label>
+                    <div class="slider-container">
+                        <input type="range" id="audio-volume" name="audio-volume" min="0" max="100" value="80">
+                        <span class="slider-value">80%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seção Acessibilidade -->
+            <div class="options-section">
+                <h3><i class="fas fa-universal-access"></i> Acessibilidade</h3>
+                
+                <div class="option-item">
+                    <label for="show-crosshair">Mostrar Mira</label>
+                    <button class="toggle-btn" id="show-crosshair" data-active="false">
+                        <i class="fas fa-crosshairs"></i>
+                    </button>
+                </div>
+                
+                <div class="option-item">
+                    <label for="fullscreen-toggle">Tela Cheia</label>
+                    <button class="toggle-btn" id="fullscreen-toggle" data-active="false">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn-primary btn-save-options">Salvar</button>
+    </div>
+</div>
